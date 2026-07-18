@@ -258,6 +258,58 @@ def count_open_defects_by_type():
         print(row)
 
     connection.close()
+    
+def get_aircraft():
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT aircraft_id, model, line_number
+        FROM aircraft
+        ORDER BY line_number
+    """)
+
+    rows = cursor.fetchall()
+    connection.close()
+    return rows
+
+
+def add_nonconformance(
+    aircraft_id,
+    defect_type,
+    severity,
+    area,
+    date_found,
+    status
+):
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        INSERT INTO nonconformances
+        (
+            aircraft_id,
+            defect_type,
+            severity,
+            area,
+            date_found,
+            status
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (
+        aircraft_id,
+        defect_type,
+        severity,
+        area,
+        date_found,
+        status
+    ))
+
+    connection.commit()
+    new_nc_id = cursor.lastrowid
+    connection.close()
+
+    return new_nc_id
 
 def reset_database():
 
