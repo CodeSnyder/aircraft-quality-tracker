@@ -39,35 +39,78 @@ def insert_sample_data():
     cursor = connection.cursor()
 
     cursor.execute("""
-    INSERT INTO aircraft (model, line_number)
-    VALUES ('787', 1124)
-    """)
-    
-    cursor.execute("""
-    INSERT INTO aircraft (model, line_number)
-    VALUES ('787', 1125)
-    """)
-    
-    cursor.execute("""
-    INSERT INTO nonconformances
-    (aircraft_id, defect_type, severity, area, date_found, status)
-    VALUES
-    (1, 'Tool Mark', 'High', 'Section 47', '2026-06-18', 'Open')
-    """)
+        INSERT INTO aircraft (model, line_number)
+        VALUES (?, ?)
+    """, ("787", 1124))
+
+    aircraft_1124_id = cursor.lastrowid
 
     cursor.execute("""
-    INSERT INTO nonconformances
-    (aircraft_id, defect_type, severity, area, date_found, status)
-    VALUES
-    (1, 'Gap Out Of Tolerance', 'Medium', 'Section 48', '2026-06-18', 'Open')
-    """)
+        INSERT INTO aircraft (model, line_number)
+        VALUES (?, ?)
+    """, ("787", 1125))
+
+    aircraft_1125_id = cursor.lastrowid
 
     cursor.execute("""
-    INSERT INTO nonconformances
-    (aircraft_id, defect_type, severity, area, date_found, status)
-    VALUES
-    (2, 'Missing Fastener', 'High', 'Section 11', '2026-06-18', 'Closed')
-    """)
+        INSERT INTO nonconformances
+        (
+            aircraft_id,
+            defect_type,
+            severity,
+            area,
+            date_found,
+            status
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (
+        aircraft_1124_id,
+        "Tool Mark",
+        "High",
+        "Section 47",
+        "2026-06-18",
+        "Open",
+    ))
+
+    cursor.execute("""
+        INSERT INTO nonconformances
+        (
+            aircraft_id,
+            defect_type,
+            severity,
+            area,
+            date_found,
+            status
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (
+        aircraft_1124_id,
+        "Gap Out Of Tolerance",
+        "Medium",
+        "Section 48",
+        "2026-06-18",
+        "Open",
+    ))
+
+    cursor.execute("""
+        INSERT INTO nonconformances
+        (
+            aircraft_id,
+            defect_type,
+            severity,
+            area,
+            date_found,
+            status
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (
+        aircraft_1125_id,
+        "Missing Fastener",
+        "High",
+        "Section 11",
+        "2026-06-18",
+        "Closed",
+    ))
 
     connection.commit()
     connection.close()
